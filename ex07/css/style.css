@@ -1,0 +1,107 @@
+body {
+  margin: 0;
+  padding: 30px 0;
+  background-color: #f2f2f2;
+  font-family: Arial, sans-serif;
+}
+
+.khung-km {
+  width: 860px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.khung-km header {
+  padding: 14px;
+  background-color: #c8102e;
+  color: #ffffff;
+  text-align: center;
+}
+
+.khung-km header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.dai-phu {
+  padding: 7px;
+  background-color: #fbe3e8;
+  color: #c8102e;
+  font-weight: 700;
+  text-align: center;
+}
+
+.noi-dung {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  grid-template-areas:
+    ".        vach san-pham"
+    "nhan-giai .   .";
+  gap: 20px;
+  padding: 22px 22px 38px;
+}
+
+/* Khối chứa ảnh, Sản phẩm khuyến mãi và Đối tượng tham gia */
+.cot-trai {
+  grid-area: san-pham;
+}
+
+.vach-ngan {
+  grid-area: vach;
+  background-color: #d9d9d9;
+}
+
+/* Khối chứa Cách thức nhận giải */
+.cot-phai {
+  grid-area: nhan-giai;
+}
+
+.cot-trai,
+.cot-phai {
+  color: #333333;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.cot-trai img {
+  float: right;
+  width: 150px;
+  height: auto;
+  margin: 0 0 10px 14px;
+}
+
+.muc + .muc {
+  margin-top: 14px;
+}
+
+.tieu-de-muc {
+  margin: 0 0 6px;
+  color: #c8102e;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tieu-de-muc::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 7px;
+  border: 1.5px solid #c8102e;
+  vertical-align: 1px;
+}
+
+.danh-sach {
+  margin: 0;
+  padding-left: 20px;
+  list-style-type: disc;
+}
+
+.danh-sach li {
+  margin-bottom: 6px;
+}
+
+.danh-sach li:last-child {
+  margin-bottom: 0;
+}
