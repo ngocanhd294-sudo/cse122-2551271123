@@ -1,47 +1,38 @@
-:root {
-  --nen-khung: #fffde7;
-  --vien: #9e9e9e;
-  --do: #d40000;
-  --xanh: #0033cc;
-  --hong: #ffd9e6;
-}
-body {
-  display: flex;
-  justify-content: center;
-  margin: 0;
-  padding: 24px;
-  font-family: "Times New Roman", "Noto Serif", serif;
-}
 .khung-tho {
-  width: 640px;
-  max-width: 100%;
-  box-sizing: border-box;
+  max-width: 590px;
+  margin: 24px auto;
   padding: 24px;
-  background: var(--nen-khung);
-  border: 1px solid var(--vien);
+  border: 1px solid #9e9e9e;
+  background-color: #fffde7;
   text-align: center;
+  font-family: "Times New Roman", serif;
 }
+
 h1 {
-  color: var(--do);
-  background: var(--hong);
+  color: #d40000;
+  background-color: #ffd9e6;
   font-size: 26px;
   padding: 6px 0;
   margin: 0 0 20px;
 }
+
 p {
   font-style: italic;
   line-height: 1.7;
   margin: 0;
 }
+
 .kho-xanh {
-  color: var(--xanh);
+  color: #0033cc;
 }
+
 .kho-do {
-  color: var(--do);
+  color: #d40000;
 }
+
 hr {
   width: 55%;
   border: 0;
-  border-top: 1px solid var(--xanh);
+  border-top: 1px solid #0033cc;
   margin: 20px auto;
 }
