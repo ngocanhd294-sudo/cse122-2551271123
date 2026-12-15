@@ -1,0 +1,8 @@
+# Tệp hệ điều hành
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Cài đặt riêng của trình soạn thảo
+.vscode/
+.idea/
