@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Tra cứu thứ trong tuần theo ngày, tháng và năm bằng tờ lịch bloc."
+    />
+    <title>Bài 12 – In lịch theo ngày, tháng, năm</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="khung-bai">
+      <h1 class="visually-hidden">In lịch theo ngày, tháng, năm</h1>
+
+      <div class="to-lich" id="ket-qua" aria-live="polite" aria-atomic="true">
+        <div class="nam" id="calendar-year"></div>
+        <div class="thang" id="calendar-month"></div>
+        <div class="ngay" id="calendar-day"></div>
+        <div class="thu" id="calendar-weekday"></div>
+      </div>
+
+      <p class="chao" id="loi-chao"></p>
+
+      <form id="form-lich" aria-label="Tra cứu ngày">
+        <div class="form-field">
+          <label for="input-day">Ngày</label>
+          <input
+            type="number"
+            id="input-day"
+            name="day"
+            min="1"
+            max="31"
+            step="1"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="input-month">Tháng</label>
+          <input
+            type="number"
+            id="input-month"
+            name="month"
+            min="1"
+            max="12"
+            step="1"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="input-year">Năm</label>
+          <input
+            type="number"
+            id="input-year"
+            name="year"
+            min="1"
+            max="9999"
+            step="1"
+            required
+          />
+        </div>
+
+        <button type="submit">In lịch</button>
+        <p class="form-error" id="form-error" role="alert"></p>
+      </form>
+    </main>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
