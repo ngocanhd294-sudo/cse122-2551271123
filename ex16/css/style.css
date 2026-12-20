@@ -1,0 +1,215 @@
+:root {
+  --purple: #6d28d9;
+  --purple-dark: #5b21b6;
+  --checkbox-border: #a78bfa;
+  --divider: #ede9fe;
+  --paper: #ffffff;
+  --page-background: #f4f5f9;
+  --text: #1f2937;
+  --muted: #4b5563;
+  --done-text: #9ca3af;
+  --delete-background: #fde2e2;
+  --delete-hover: #fecaca;
+  --delete-text: #b91c1c;
+  --app-width: 600px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: var(--page-background);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.ung-dung {
+  width: 100%;
+  max-width: var(--app-width);
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.1);
+}
+
+.app-header {
+  padding: 18px 24px;
+  background: var(--purple);
+  color: var(--paper);
+}
+
+.app-header h1 {
+  margin: 0 0 4px;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.app-header p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.thanh-nhap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.thanh-nhap input {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+}
+
+.ung-dung button {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.nut-them {
+  min-height: 42px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  background: var(--purple);
+  color: var(--paper);
+}
+
+.nut-them:hover {
+  background: var(--purple-dark);
+}
+
+.form-error {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--delete-text);
+  font-size: 14px;
+}
+
+.task-list {
+  margin: 0;
+  padding: 0 24px;
+  list-style: none;
+}
+
+.task-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px dashed var(--divider);
+}
+
+.task-label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px 0;
+  cursor: pointer;
+}
+
+.o-kiem {
+  appearance: none;
+  display: grid;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  place-items: center;
+  border: 1px solid var(--checkbox-border);
+  border-radius: 5px;
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.o-kiem:checked {
+  border-color: var(--purple);
+  background: var(--purple);
+}
+
+.o-kiem:checked::after {
+  width: 5px;
+  height: 9px;
+  border: solid var(--paper);
+  border-width: 0 2px 2px 0;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.ten-viec {
+  overflow-wrap: anywhere;
+}
+
+.done .ten-viec {
+  color: var(--done-text);
+  text-decoration: line-through;
+}
+
+.nut-xoa {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border-radius: 6px;
+  background: var(--delete-background);
+  color: var(--delete-text);
+}
+
+.nut-xoa:hover {
+  background: var(--delete-hover);
+}
+
+.ung-dung :focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
+
+.chan-trang {
+  padding: 18px 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.chan-trang p {
+  margin: 0;
+}
+
+.visually-hidden,
+.form-error:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 12px;
+  }
+
+  .app-header,
+  .thanh-nhap,
+  .task-list,
+  .chan-trang {
+    padding-inline: 16px;
+  }
+
+  .task-list li,
+  .task-label {
+    gap: 8px;
+  }
+}
