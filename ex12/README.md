@@ -31,7 +31,7 @@ Start-Process .\ex12\index.html
 | `css/style.css`        | Màu sắc, bố cục Flexbox và responsive         |
 | `js/script.js`         | Xử lý biểu mẫu, tính thứ và hiển thị lời chào |
 | `images/Nen.gif`       | Ảnh nền lặp từ bộ tài nguyên đề bài           |
-| `images/demo.png`      | Ảnh chụp giao diện sau khi chạy               |
+| `images/bai12.png`      | Ảnh chụp giao diện sau khi chạy               |
 | `README.md`            | Tài liệu hướng dẫn chạy và kiểm tra           |
 
 ## Thông số giao diện
