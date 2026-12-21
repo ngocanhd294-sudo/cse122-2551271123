@@ -1,57 +1,59 @@
-# Bài 20 — Hiệu ứng ảnh với CSS Filter
+# Bài 20 — Phòng thí nghiệm hiệu ứng ảnh với CSS3 và SVG Filter
 
-## Description — Mô tả
+## Giới thiệu
 
-Trang "Phòng thí nghiệm hiệu ứng ảnh với CSS3 & SVG Filter": ảnh hoa hồng mặc định
-`grayscale(1)` đặt trong khung nền `#1c2226` bo góc 12px, dòng chữ "Special For You"
-in nghiêng gradient vàng gold và thanh 13 nút áp hiệu ứng (Gray, Xray, Invert, FlipH,
-FlipV, Glow, Shadow, Bold Shadow, DropShadow, Blur, Wave, Mask, Alpha); nút đang chọn
-được tô `#0d6efd`.
+Trang minh họa 13 hiệu ứng trên ảnh hoa hồng. Khi mở trang, ảnh hiển thị ở chế độ **Gray**. Bấm một nút để thay hiệu ứng và đánh dấu nút đang chọn. Dòng chữ “Special For You” dùng màu chuyển sắc vàng.
 
-## Installation — Cài đặt
+## Cách chạy
 
-Không cần cài đặt thêm — chỉ cần một trình duyệt hiện đại (Chrome, Edge, Firefox).
-Tải (clone) repository về máy:
+Mở `ex20/index.html` trực tiếp bằng trình duyệt hoặc mở bằng **Live Server** trong VS Code.
 
+Để tải mã nguồn về máy, chạy:
+
+```bash
+git clone https://github.com/ngocanhd294-sudo/cse122-2551271123.git
 ```
-git clone https://github.com/nguyenthaongoc9876543-ship-it/cse122-2551271189.git
-```
-
-## Usage — Cách sử dụng
-
-Mở tệp `ex20/index.html` bằng trình duyệt, hoặc dùng Live Server trong VS Code:
-chuột phải vào `index.html` → `Open with Live Server`. Bấm từng nút để đổi hiệu ứng ảnh.
 
 ## Cấu trúc thư mục
 
-```
-ex20/
-├── index.html
-├── css/style.css
-├── js/main.js
-├── images/
-└── README.md
-```
+| Tệp | Nội dung |
+|---|---|
+| `index.html` | Ảnh, chú thích, 13 nút và bộ lọc SVG cho hiệu ứng Wave |
+| `css/style.css` | Giao diện, hiệu ứng ảnh, trạng thái nút và responsive |
+| `js/main.js` | Đổi lớp hiệu ứng và cập nhật `aria-pressed` |
+| `images/hoahong.gif` | Ảnh hoa hồng dùng để thử hiệu ứng |
+| `images/favicon.svg` | Biểu tượng tab trình duyệt |
+| `images/demo.png` | Ảnh minh họa giao diện từ bản mẫu |
 
-## Thông số thiết kế
+## Hiệu ứng và kỹ thuật
 
-| Thành phần | Thuộc tính | Giá trị |
+| Nhóm | Nút | Cách thực hiện |
 |---|---|---|
-| Nền trang | màu nền / chữ | `#101418` / `#E6EDF3` |
-| Khung ảnh | nền / bo góc / rộng | `#1c2226`, bo góc 12px, rộng 480px |
-| Ảnh hoa hồng | kích thước / hiệu ứng mặc định | ảnh gốc 400×400, hiển thị tối đa 240px, `grayscale(1)` |
-| Dòng chữ | màu / kiểu | gradient vàng gold, Georgia in nghiêng đậm, 26px |
-| Nút hiệu ứng | nền / chữ / bo góc | `#232b30` / `#e6e6e6` / bo góc 8px, font 14px, padding 10px 22px |
-| Nút đang chọn | nền / chữ | `#0d6efd` / `#ffffff` |
-| Hiệu ứng | giá trị CSS | Gray `grayscale(1)`, Xray `grayscale(1) invert(1)`, Invert `invert(1)`, FlipH/FlipV `scaleX/scaleY(-1)`, Glow/Shadow/Bold Shadow/DropShadow `drop-shadow(...)`, Blur `blur(3px)`, Wave SVG `feTurbulence + feDisplacementMap`, Mask `radial-gradient`, Alpha `opacity(0.4)` |
-| Chuyển động | transition | `filter`/`transform` 0.35s ease, tự tắt khi `prefers-reduced-motion: reduce` |
-| Responsive | breakpoint | ≤ 600px giảm padding/cỡ nút, khung ảnh co theo màn hình |
+| Màu sắc | Gray, Xray, Invert | Dùng `grayscale()` và `invert()` |
+| Lật ảnh | FlipH, FlipV | Dùng `scaleX(-1)` hoặc `scaleY(-1)` |
+| Ánh sáng và bóng | Glow, Shadow, Bold Shadow, DropShadow | Đổi màu, độ lệch và độ mờ trong `drop-shadow()` |
+| Làm mờ và độ trong suốt | Blur, Alpha | Dùng `blur(3px)` hoặc `opacity(0.4)` |
+| Biến dạng và che viền ảnh | Wave, Mask | Wave dùng `feTurbulence` và `feDisplacementMap`. Mask dùng `mask-image` với gradient tròn. |
 
-## Ảnh chụp giao diện
+Khung ảnh rộng tối đa `480px`, ảnh hiển thị tối đa `240px`. Từ `600px` trở xuống, CSS giảm khoảng đệm và kích thước nút. Tùy chọn hệ thống `prefers-reduced-motion: reduce` tắt hiệu ứng chuyển tiếp trên ảnh.
 
-![Giao diện bài 20 — Phòng thí nghiệm hiệu ứng ảnh](images/demo.png)
+## Kiểm tra
 
-## Author — Tác giả
-- Đỗ Thị Ngọc Ánh
-- MSSV: 2551271189
-- Môn học: CSE122 — Lập trình Web
+1. Mở trang và kiểm tra ảnh mặc định là ảnh xám, nút **Gray** được chọn.
+2. Bấm lần lượt các nút. Kiểm tra ảnh đổi hiệu ứng và mỗi lúc chỉ có một nút được chọn.
+3. Dùng Tab và Enter để chọn hiệu ứng bằng bàn phím.
+4. Thu chiều rộng về `360px` để kiểm tra ảnh co lại và các nút tự xuống hàng.
+
+## Ảnh minh họa
+
+![Giao diện phòng thí nghiệm hiệu ứng ảnh Bài 20](./images/demo.png)
+
+## Nguồn tham khảo
+
+Mã giao diện và ảnh minh họa được tham khảo từ bản mẫu Bài 20 trong tệp `ex20.zip`.
+
+## Sinh viên thực hiện
+
+- **Họ tên** Đỗ Thị Ngọc Ánh
+- **Mã sinh viên** 2551271123
+- **Học phần** CSE122 – Phát triển ứng dụng Web cơ bản
