@@ -13,6 +13,10 @@ FlipV, Glow, Shadow, Bold Shadow, DropShadow, Blur, Wave, Mask, Alpha); nút đa
 Không cần cài đặt thêm — chỉ cần một trình duyệt hiện đại (Chrome, Edge, Firefox).
 Tải (clone) repository về máy:
 
+```
+git clone https://github.com/nguyenthaongoc9876543-ship-it/cse122-2551271189.git
+```
+
 ## Usage — Cách sử dụng
 
 Mở tệp `ex20/index.html` bằng trình duyệt, hoặc dùng Live Server trong VS Code:
@@ -49,5 +53,5 @@ ex20/
 
 ## Author — Tác giả
 - Đỗ Thị Ngọc Ánh
-- MSSV:2551271123
+- MSSV: 2551271189
 - Môn học: CSE122 — Lập trình Web
