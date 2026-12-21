@@ -14,7 +14,7 @@ Không cần cài đặt thêm — chỉ cần một trình duyệt hiện đạ
 Tải (clone) repository về máy:
 
 ```
-git clone https://github.com/nguyenthaongoc9876543-ship-it/cse122-2551271189.git
+git clone https://github.com/ngocanhd294-sudo/cse122-2551271123.git
 ```
 
 ## Usage — Cách sử dụng
@@ -51,7 +51,11 @@ ex20/
 
 ![Giao diện bài 20 — Phòng thí nghiệm hiệu ứng ảnh](images/demo.png)
 
+## Nguồn tham khảo
+
+Mã giao diện và ảnh minh họa tham khảo từ bản mẫu Bài 20 trong `ex20.zip`.
+
 ## Author — Tác giả
 - Đỗ Thị Ngọc Ánh
-- MSSV: 2551271189
+- MSSV: 2551271123
 - Môn học: CSE122 — Lập trình Web
