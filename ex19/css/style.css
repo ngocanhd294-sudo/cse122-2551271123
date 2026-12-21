@@ -22,7 +22,7 @@ body {
   padding: 24px;
   background: var(--page-background);
   color: var(--text);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Times New Roman", serif;
   line-height: 1.6;
 }
 
@@ -87,5 +87,18 @@ body {
 
   .destination-description {
     padding: 12px 14px;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page-background: #171411;
+    --text: #f5ede3;
+    --title: #f5cf65;
+    --frame: #f5ab55;
+    --highlight: #ff9797;
+    --title-shadow-light: rgba(245, 207, 101, 0.22);
+    --title-shadow-dark: rgba(0, 0, 0, 0.8);
+    --photo-shadow: rgba(0, 0, 0, 0.5);
   }
 }
