@@ -1,0 +1,230 @@
+:root {
+  color-scheme: light;
+  --banner-red: #c62828;
+  --menu-red-dark: #8e0000;
+  --on-banner: #ffffff;
+  --menu-divider: rgba(255, 255, 255, 0.35);
+  --menu-hover: rgba(255, 255, 255, 0.15);
+  --menu-active: rgba(0, 0, 0, 0.2);
+  --surface: #ffffff;
+  --text: #242424;
+  --heading: #a11d1d;
+  --border: #e0e0e0;
+  --submenu-yellow: #ffe082;
+  --submenu-text: #292018;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.portal {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: 200px minmax(0, 1fr) 160px;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "banner banner banner"
+    "menu   main   qc";
+}
+
+.banner {
+  grid-area: banner;
+  background: var(--banner-red) url("../images/Nen_banner.jpg")
+    right center / auto 100% no-repeat;
+  color: var(--on-banner);
+}
+
+.banner-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 70px;
+  padding: 12px 18px;
+  background-color: var(--banner-red);
+}
+
+.banner-logo {
+  display: block;
+  flex-shrink: 0;
+  width: 42px;
+  height: auto;
+}
+
+.banner h1 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.menu {
+  grid-area: menu;
+  padding: 8px 0;
+  background: linear-gradient(var(--banner-red), var(--menu-red-dark));
+}
+
+.menu ul,
+.sub-menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  display: block;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--menu-divider);
+  color: var(--on-banner);
+  text-decoration: none;
+}
+
+.menu a:hover {
+  background: var(--menu-hover);
+  text-decoration: underline;
+}
+
+.menu a:active {
+  background: var(--menu-active);
+}
+
+.main-content {
+  grid-area: main;
+  min-width: 0;
+  padding: 16px 20px;
+}
+
+.main-content h2 {
+  margin: 0 0 10px;
+  color: var(--heading);
+  font-size: 20px;
+}
+
+.sub-menu {
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--submenu-yellow);
+  color: var(--submenu-text);
+}
+
+.sub-menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+.sub-menu li::before {
+  content: "• ";
+}
+
+.sub-menu a {
+  color: inherit;
+}
+
+.content-box {
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.content-box p {
+  margin: 0;
+}
+
+.content-box .exercise-example {
+  margin-top: 8px;
+  text-align: center;
+}
+
+.ads {
+  grid-area: qc;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 10px;
+  padding: 12px;
+}
+
+.ads img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.menu a:focus-visible {
+  outline-offset: -4px;
+}
+
+.topic,
+.exercise-notes p {
+  display: none;
+}
+
+.default-topic,
+.topic:target,
+.exercise-notes p:target {
+  display: block;
+}
+
+.main-content:has(.topic:not(.default-topic):target) .default-topic {
+  display: none;
+}
+
+.exercise-notes p:target {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--banner-red);
+}
+
+@media (max-width: 720px) {
+  .portal {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(4, auto);
+    grid-template-areas:
+      "banner"
+      "menu"
+      "main"
+      "qc";
+    align-content: start;
+  }
+
+  .banner-brand {
+    padding-inline: 16px;
+  }
+
+  .banner h1 {
+    font-size: 20px;
+  }
+
+  .main-content,
+  .ads {
+    padding: 14px 16px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --surface: #18181b;
+    --text: #f4f4f5;
+    --heading: #fca5a5;
+    --border: #52525b;
+    --submenu-yellow: #4a3515;
+    --submenu-text: #ffecb3;
+  }
+}
