@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 30 — Bảng điều khiển quản trị</title>
+  <link rel="icon" href="data:,">
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+    integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+    crossorigin="anonymous"
+  >
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-1">
+  <div class="container-fluid px-0">
+    <div class="row g-0 min-vh-100">
+      <aside class="sidebar bg-inverse fg-white p-5">
+        <h5 class="fw-bold border-bottom pb-3">CSE.TLU Admin</h5>
+        <nav aria-label="Điều hướng quản trị">
+          <ul class="nav flex-column gap-1 mt-5">
+            <li class="nav-item">
+              <a class="nav-link w-100 justify-content-start active bg-primary fg-white rounded"
+                href="#overview" aria-current="page">Tổng quan</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link w-100 justify-content-start fg-white fg-opacity-50"
+                href="#students">Sinh viên</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link w-100 justify-content-start fg-white fg-opacity-50"
+                href="#assignments">Bài tập</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link w-100 justify-content-start fg-white fg-opacity-50"
+                href="#reports">Báo cáo</a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="col p-7 dashboard-main" id="overview">
+        <header class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-7">
+          <h3 class="fw-bold mb-0">Bảng điều khiển học phần Web</h3>
+          <button class="btn-solid theme-primary btn-sm" type="button" aria-disabled="true">
+            + Thêm bài tập
+          </button>
+        </header>
+
+        <div class="row g-5 mb-7">
+          <div class="md:col-3" id="students">
+            <div class="card shadow-sm border-0 h-100">
+              <div class="card-body">
+                <div class="fg-3 text-sm">Sinh viên</div>
+                <h3 class="fw-bold fg-primary mb-0">128</h3>
+                <div class="progress" role="progressbar" aria-label="Tiến độ chỉ số sinh viên"
+                  aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress-bar theme-primary progress-students"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-3" id="assignments">
+            <div class="card shadow-sm border-0 h-100">
+              <div class="card-body">
+                <div class="fg-3 text-sm">Đã nộp</div>
+                <h3 class="fw-bold fg-success mb-0">96</h3>
+                <div class="progress" role="progressbar" aria-label="Tỷ lệ đã nộp bài"
+                  aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress-bar theme-success progress-submitted"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-3">
+            <div class="card shadow-sm border-0 h-100">
+              <div class="card-body">
+                <div class="fg-3 text-sm">Chưa nộp</div>
+                <h3 class="fw-bold fg-warning mb-0">32</h3>
+                <div class="progress" role="progressbar" aria-label="Tỷ lệ chưa nộp bài"
+                  aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
+                  <div class="progress-bar theme-warning progress-pending"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-3">
+            <div class="card shadow-sm border-0 h-100">
+              <div class="card-body">
+                <div class="fg-3 text-sm">Điểm TB</div>
+                <h3 class="fw-bold fg-danger mb-0">7.8</h3>
+                <div class="progress" role="progressbar" aria-label="Điểm trung bình trên thang điểm 10"
+                  aria-valuenow="7.8" aria-valuemin="0" aria-valuemax="10" aria-valuetext="7,8 trên 10">
+                  <div class="progress-bar theme-danger progress-average"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="card shadow-sm border-0" id="reports" aria-labelledby="reports-heading">
+          <h4 class="card-header bg-white fw-bold mb-0" id="reports-heading">Tiến độ theo chương</h4>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-3">
+              <span>Chương 1: HTML5 Cơ bản</span>
+              <span class="badge theme-success">Hoàn thành 100%</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-3">
+              <span>Chương 2: JavaScript DOM</span>
+              <span class="badge theme-primary">Đang học 85%</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-3">
+              <span>Chương 3: CSS3 Hiện đại</span>
+              <span class="badge theme-info">Đang học 70%</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-3">
+              <span>Chương 4: Bootstrap 6</span>
+              <span class="badge theme-warning">Mới mở 50%</span>
+            </li>
+          </ul>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script
+    type="module"
+    src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+    crossorigin="anonymous"
+  ></script>
+</body>
+</html>

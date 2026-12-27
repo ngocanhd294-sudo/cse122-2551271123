@@ -1,0 +1,42 @@
+.sidebar {
+  width: 230px;
+  flex: 0 0 auto;
+}
+
+.dashboard-main {
+  min-width: 0;
+}
+
+.progress {
+  --bs-progress-height: 6px;
+}
+
+.progress-students {
+  width: 80%;
+}
+
+.progress-submitted {
+  width: 75%;
+}
+
+.progress-pending {
+  width: 25%;
+}
+
+.progress-average {
+  width: 78%;
+}
+
+#reports .badge {
+  margin-inline-start: auto;
+}
+
+@media (max-width: 767.98px) {
+  .sidebar {
+    width: 100%;
+  }
+
+  .dashboard-main {
+    flex-basis: 100%;
+  }
+}
