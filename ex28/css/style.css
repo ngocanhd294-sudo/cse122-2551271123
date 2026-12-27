@@ -1,0 +1,31 @@
+.container {
+  max-width: 980px;
+}
+
+.carousel-item img {
+  height: 360px;
+  object-fit: cover;
+}
+
+.slide-caption {
+  width: max-content;
+  max-width: calc(100% - 2rem);
+}
+
+.carousel-indicators {
+  --bs-carousel-indicator-bg: #fff;
+}
+
+.nav-pills {
+  justify-content: center;
+}
+
+@media (max-width: 575px) {
+  .slide-caption {
+    padding-inline: 0.75rem;
+  }
+
+  .nav-pills .nav-link {
+    padding-inline: 0.625rem;
+  }
+}
