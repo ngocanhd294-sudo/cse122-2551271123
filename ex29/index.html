@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 29 — Bảng kết quả học tập</title>
+  <link rel="icon" href="data:,">
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+    integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+    crossorigin="anonymous"
+  >
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-1">
+  <main class="container py-7">
+    <div class="card shadow-sm results-card">
+      <div class="card-body p-7">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-5">
+          <h4 class="fw-bold mb-0">Bảng kết quả học tập</h4>
+          <span class="badge badge-lg theme-primary">Học kỳ 2 - 2026</span>
+        </div>
+
+        <div class="table-responsive" role="region" aria-label="Bảng điểm sinh viên" tabindex="0">
+          <table class="table table-striped table-hover align-middle results-table">
+            <caption class="visually-hidden">Kết quả học tập của năm sinh viên trong học kỳ 2 năm 2026</caption>
+            <thead data-bs-theme="dark">
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Mã SV</th>
+                <th scope="col">Họ và tên</th>
+                <th scope="col">Lớp</th>
+                <th scope="col">Điểm TB</th>
+                <th scope="col">Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">1</th>
+                <td>2251172001</td>
+                <td>Nguyễn Văn An</td>
+                <td>64KTPM1</td>
+                <td>8.6</td>
+                <td><span class="badge theme-success">Đạt</span></td>
+              </tr>
+              <tr>
+                <th scope="row">2</th>
+                <td>2251172002</td>
+                <td>Trần Thị Bình</td>
+                <td>64KTPM1</td>
+                <td>7.9</td>
+                <td><span class="badge theme-success">Đạt</span></td>
+              </tr>
+              <tr>
+                <th scope="row">3</th>
+                <td>2251172003</td>
+                <td>Lê Hoàng Cường</td>
+                <td>64KTPM2</td>
+                <td>6.5</td>
+                <td><span class="badge theme-success">Đạt</span></td>
+              </tr>
+              <tr>
+                <th scope="row">4</th>
+                <td>2251172004</td>
+                <td>Phạm Minh Dũng</td>
+                <td>64KTPM2</td>
+                <td>4.2</td>
+                <td><span class="badge theme-warning">Thi lại</span></td>
+              </tr>
+              <tr>
+                <th scope="row">5</th>
+                <td>2251172005</td>
+                <td>Hoàng Thu Hà</td>
+                <td>64CNTT1</td>
+                <td>9.1</td>
+                <td><span class="badge theme-success">Đạt</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <nav aria-label="Phân trang kết quả học tập">
+          <ul class="pagination justify-content-center mb-0" id="pagination">
+            <li class="page-item disabled">
+              <button class="page-link" type="button" id="previous-page" disabled>Trước</button>
+            </li>
+            <li class="page-item active">
+              <button class="page-link" type="button" data-page="1" aria-current="page">1</button>
+            </li>
+            <li class="page-item">
+              <button class="page-link" type="button" data-page="2">2</button>
+            </li>
+            <li class="page-item">
+              <button class="page-link" type="button" data-page="3">3</button>
+            </li>
+            <li class="page-item">
+              <button class="page-link" type="button" id="next-page">Sau</button>
+            </li>
+          </ul>
+          <p class="visually-hidden" id="page-status" role="status">Trang 1 trong 3.</p>
+        </nav>
+      </div>
+    </div>
+  </main>
+
+  <script
+    type="module"
+    src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+    crossorigin="anonymous"
+  ></script>
+  <script type="module">
+    const pageButtons = Array.from(document.querySelectorAll('#pagination [data-page]'));
+    const previousButton = document.getElementById('previous-page');
+    const nextButton = document.getElementById('next-page');
+    const pageStatus = document.getElementById('page-status');
+    let currentPage = 1;
+
+    function selectPage(page) {
+      const focusedButton = document.activeElement;
+      currentPage = page;
+
+      pageButtons.forEach((button) => {
+        const isCurrent = Number(button.dataset.page) === currentPage;
+        button.closest('.page-item').classList.toggle('active', isCurrent);
+
+        if (isCurrent) {
+          button.setAttribute('aria-current', 'page');
+        } else {
+          button.removeAttribute('aria-current');
+        }
+      });
+
+      previousButton.disabled = currentPage === 1;
+      nextButton.disabled = currentPage === pageButtons.length;
+      previousButton.closest('.page-item').classList.toggle('disabled', previousButton.disabled);
+      nextButton.closest('.page-item').classList.toggle('disabled', nextButton.disabled);
+      pageStatus.textContent = `Trang ${currentPage} trong ${pageButtons.length}.`;
+
+      if (focusedButton?.disabled) {
+        pageButtons[currentPage - 1].focus();
+      }
+    }
+
+    pageButtons.forEach((button) => {
+      button.addEventListener('click', () => selectPage(Number(button.dataset.page)));
+    });
+
+    previousButton.addEventListener('click', () => selectPage(currentPage - 1));
+    nextButton.addEventListener('click', () => selectPage(currentPage + 1));
+  </script>
+</body>
+</html>
